@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  in [label="2.0\nconfirmed facts", shape=box, style="rounded,filled", fillcolor="#F1F5F9"];
+  n31 [label="3.1 Load the\npublished rule set", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  n32 [label="3.2 Normalise units\nand derive facts", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  n33 [label="3.3 Evaluate rule groups\nthrough the operator registry", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  n34 [label="3.4 Classify\ninto a verdict", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  n35 [label="3.5 Stamp versions and\nrecord the decision", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  n36 [label="3.6 Compose the\ncitizen-facing explanation", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  d2 [label="D2 scheme, scheme_version,\nrule_group, rule", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  d3 [label="D3 state_ut, state_alias, land_unit", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  d5 [label="D5 decision, decision_facts", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  citizen [label="Citizen", shape=none, margin=0, fontsize=11];
+  in -> n32 [label="1. confirmed facts", style=solid, color="#475569"];
+  d2 -> n31 [label="2. published rule set", style=solid, color="#475569"];
+  d3 -> n32 [label="3. unit conversion factors", style=solid, color="#475569"];
+  d2 -> n31 [label="4. operator registry + fact keys", style=solid, color="#475569"];
+  n31 -> n33 [label="5. rule groups in display order", style=solid, color="#475569"];
+  n31 -> n35 [label="6. four version stamps", style=solid, color="#475569"];
+  n32 -> n33 [label="7. facts in canonical units", style=solid, color="#475569"];
+  n33 -> n34 [label="8. per-rule pass / fail / unknown", style=solid, color="#475569"];
+  n34 -> n35 [label="9. one of four verdicts", style=solid, color="#475569"];
+  n35 -> n36 [label="10. recorded decision + reference", style=solid, color="#475569"];
+  n35 -> d5 [label="11. decision + decision_facts", style=solid, color="#475569"];
+  n36 -> citizen [label="12. verdict, reference, deciding rule", style=solid, color="#475569"];
+
+}

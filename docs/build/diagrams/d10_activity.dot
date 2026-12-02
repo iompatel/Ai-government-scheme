@@ -1,0 +1,30 @@
+digraph G {
+  graph [rankdir=TB, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  node [fontsize=10];
+  start [shape=circle, label="", width=0.2, style=filled, fillcolor="#111827"];
+  signin [label="Sign in (citizen)", shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+  apply [label="Apply to a scheme", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  assist [label="AI assistant collects\nmissing fields (any language)", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  complete [label="Form\ncomplete?", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  portal [label="Submit on the\ndepartment portal", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  review [label="Administrator reviews\napplication + details", shape=box, style="rounded,filled", fillcolor="#FFF7E6"];
+  decide [label="Approved?", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  approved [label="APPROVED + notification", shape=box, style="rounded,filled", fillcolor="#DCEFDC"];
+  rejected [label="REJECTED + notification", shape=box, style="rounded,filled", fillcolor="#FDE2E2"];
+  end [label="End of lifecycle", shape=ellipse, style=filled, fillcolor="#FDE2E2", color="#B91C1C"];
+  start -> signin;
+  signin -> apply [label="1. citizen session", style=solid, color="#475569"];
+  apply -> assist [label="2. status = started", style=solid, color="#475569"];
+  assist -> complete [label="3. answers parsed in any language", style=solid, color="#475569"];
+  complete -> assist [label="4. no - ask next field", style=dashed, color="#B45309"];
+  complete -> portal [label="5. yes - form ready", style=solid, color="#475569"];
+  portal -> review [label="6. marked submitted", style=solid, color="#475569"];
+  review -> decide [label="7. administrator decision", style=solid, color="#475569"];
+  decide -> approved [label="8. yes", style=solid, color="#475569"];
+  decide -> rejected [label="9. no", style=solid, color="#475569"];
+  approved -> end [label="10. citizen notified", style=solid, color="#475569"];
+  rejected -> end [label="11. citizen notified", style=solid, color="#475569"];
+
+}

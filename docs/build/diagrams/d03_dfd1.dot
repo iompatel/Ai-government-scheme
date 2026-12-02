@@ -1,0 +1,43 @@
+digraph G {
+  graph [rankdir=TB, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  p1 [label="1.0\nConsent and\nsessions", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  p2 [label="2.0\nCapture and\nconfirm facts", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  p3 [label="3.0\nDecide\neligibility", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  p4 [label="4.0\nManage\napplications", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  p5 [label="5.0\nNotifications", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  p6 [label="6.0\nAI scheme\nassistant", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  d1 [label="D1 Citizens, sessions\ncitizen, user_session,\nanon_session, consent_*", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  d2 [label="D2 Schemes and rules\nscheme, scheme_version,\nrule_group, rule, fact_schema", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  d3 [label="D3 Applications\napplication, application_event,\nscheme_form_field", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  d4 [label="D4 Notifications\nnotification", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  d5 [label="D5 Decisions\ndecision, decision_facts", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  citizen [label="Citizen", shape=none, margin=0, fontsize=11];
+  admin [label="Administrator", shape=none, margin=0, fontsize=11];
+  llm [label="Language model provider", shape=box, style="filled,dashed", fillcolor="#F3E8FF"];
+  citizen -> p1 [label="1. language + consent", style=solid, color="#475569"];
+  p1 -> d1 [label="2. consent record, session", style=solid, color="#475569"];
+  p1 -> citizen [label="3. consent notice (3 languages)", style=solid, color="#475569"];
+  citizen -> p2 [label="4. stated facts (voice/text)", style=solid, color="#475569"];
+  p2 -> llm [label="5. prompt + closed fact keys", style=dashed, color="#475569"];
+  llm -> p2 [label="6. typed facts only", style=dashed, color="#475569"];
+  p2 -> citizen [label="7. clarification + read-back", style=solid, color="#475569"];
+  citizen -> p2 [label="8. confirmed facts", style=solid, color="#475569"];
+  p2 -> p3 [label="9. canonical confirmed facts", style=solid, color="#475569"];
+  d2 -> p3 [label="10. published rule set", style=solid, color="#475569"];
+  p3 -> d5 [label="11. decision + facts + stamps", style=solid, color="#475569"];
+  p3 -> citizen [label="12. verdict + reference", style=solid, color="#475569"];
+  citizen -> p4 [label="13. application details", style=solid, color="#475569"];
+  p4 -> d3 [label="14. application + events", style=solid, color="#475569"];
+  admin -> p4 [label="15. approve / reject with reason", style=solid, color="#475569"];
+  p4 -> d3 [label="16. status change", style=solid, color="#475569"];
+  p4 -> p5 [label="17. status change event", style=solid, color="#475569"];
+  p5 -> d4 [label="18. notification row", style=solid, color="#475569"];
+  p5 -> citizen [label="19. approve / reject notification", style=solid, color="#475569"];
+  citizen -> p6 [label="20. question (any language)", style=solid, color="#475569"];
+  d2 -> p6 [label="21. published schemes", style=solid, color="#475569"];
+  p6 -> citizen [label="22. matching schemes + reply", style=solid, color="#475569"];
+  admin -> p1 [label="23. manage own profile", style=solid, color="#475569"];
+
+}

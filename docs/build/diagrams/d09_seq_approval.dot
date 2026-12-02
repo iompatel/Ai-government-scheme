@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  node [shape=box, style=filled, fillcolor="#E8F0FE", fontsize=10];
+  n0 [label="citizen: Citizen"];
+  n1 [label="portal: Next.js browser"];
+  n2 [label="api: FastAPI"];
+  n3 [label="admin: Administrator"];
+  n4 [label="notif: Notification feed"];
+  n0 -> n1 [label="1. 1. clicks a scheme, signs in, applies", fontsize=9, style="solid"];
+  n1 -> n2 [label="2. 2. POST /api/v1/applications {scheme_code}", fontsize=9, style="solid"];
+  n2 -> n4 [label="3. 3. INSERT application (status=started) + event", fontsize=9, style="solid"];
+  n2 -> n0 [label="4. 4. application started; form assistant asks missing fields in any language", fontsize=9, style="dashed"];
+  n0 -> n1 [label="5. 5. answers fields in Hindi / Gujarati / English", fontsize=9, style="solid"];
+  n1 -> n2 [label="6. 6. POST /applications/{id}/answers (AI parses each answer)", fontsize=9, style="solid"];
+  n0 -> n2 [label="7. 7. marks submitted on the official portal", fontsize=9, style="solid"];
+  n3 -> n2 [label="8. 8. reviews queue with applicant details", fontsize=9, style="dashed"];
+  n3 -> n2 [label="9. 9. PATCH status = approved / rejected", fontsize=9, style="dashed"];
+  n2 -> n4 [label="10. 10. UPDATE status; INSERT notification (auto)", fontsize=9, style="solid"];
+  n4 -> n0 [label="11. 11. bell badge + 'Your application has been APPROVED'", fontsize=9, style="dashed"];
+  { rank=same; n0; n1; n2; n3; n4; }
+
+}

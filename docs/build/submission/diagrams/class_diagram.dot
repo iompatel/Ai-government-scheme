@@ -1,0 +1,30 @@
+digraph G {
+      graph [rankdir=LR, splines=ortho, bgcolor="white", pad=0.35,
+             nodesep=0.42, ranksep=0.72, fontname="Helvetica"];
+      node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#0F172A"];
+      edge [fontname="Helvetica", fontsize=9, color="#475569", fontcolor="#475569", arrowsize=0.75];
+      
+  node [shape=record, style=filled, fillcolor="white"];
+  citizen [label="{Citizen|citizen_id: UUID\lemail: str\lrole: citizen/admin\lactive: bool\l|updateProfile()\ldeactivate()\l}", fillcolor="#EFF8F7"];
+  session [label="{UserSession|token: opaque\llogin_at: datetime\llast_seen_at: datetime\llogout_at: datetime?\lstatus: active/expired/signed_out\l|touch()\llogout()\l}"];
+  scheme [label="{Scheme|scheme_code: str\lname: str\lcategory: str\lofficial_url: URL\l|publishedVersion()\l}", fillcolor="#EFF8F7"];
+  application [label="{Application|application_id: UUID\lstatus: ApplicationStatus\lform_data: JSON\l|changeStatus()\laddEvent()\l}"];
+  decision [label="{Decision|reference: ULID\lverdict: Verdict\lrules_hash: SHA256\lengine_version: str\l|replay()\l}"];
+  auth [label="{AuthService|PBKDF2-SHA256\l24-hour sessions\l|login()\llogout()\lrevokeSessions()\l}", fillcolor="#FEF3C7"];
+  engine [label="{EligibilityEngine|operator registry\lunit resolver\l|evaluate()\lexplain()\l}", fillcolor="#DBEAFE"];
+  useradmin [label="{AdminUserService|role guard\laudit writer\l|createUser()\lupdateUser()\ldeactivateUser()\llistActivity()\l}", fillcolor="#FEF3C7"];
+  reports [label="{ReportService|ReportLab PDF\l|allUsersReport()\luserActivityReport()\lapplicationReport()\l}", fillcolor="#FEF3C7"];
+  citizen -> session [label="1 to many", arrowhead=diamond];
+  citizen -> application [label="1 to many"];
+  scheme -> application [label="1 to many"];
+  scheme -> decision [label="versioned rules"];
+  citizen -> decision [label="0 to many"];
+  auth -> session [label="creates / closes", style=dashed];
+  engine -> decision [label="produces", style=dashed];
+  useradmin -> citizen [label="manages", style=dashed];
+  useradmin -> application [label="updates", style=dashed];
+  reports -> citizen [label="reads", style=dashed];
+  reports -> session [label="reads", style=dashed];
+  reports -> application [label="reads", style=dashed];
+
+    }

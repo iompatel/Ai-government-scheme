@@ -1,0 +1,34 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  subgraph cluster_sys {
+    label="YojanaMitra system boundary"; fontsize=12; style="rounded"; color="#94A3B8";
+  uc1 [label="1. Give consent (3 languages)", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc2 [label="2. Screen eligibility for a scheme", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc3 [label="3. Ask the AI assistant", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc4 [label="4. Apply for a scheme", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc5 [label="5. Confirm read-back of facts", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc6 [label="6. Track my applications", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc7 [label="7. Receive notifications", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  uc8 [label="8. Erase my data (DPDP s12)", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  }
+  guest [label="Guest\n(anonymous)", shape=none, margin=0, fontsize=11];
+  citizen [label="Citizen", shape=none, margin=0, fontsize=11];
+  admin [label="Administrator", shape=none, margin=0, fontsize=11];
+  guest -> uc1 [label="must consent first", style=solid, color="#475569"];
+  guest -> uc2 [label="screens anonymously", style=solid, color="#475569"];
+  citizen -> uc2 [label="signed in", style=solid, color="#475569"];
+  citizen -> uc3 [label="asks in any language", style=solid, color="#475569"];
+  citizen -> uc4 [label="applies", style=solid, color="#475569"];
+  citizen -> uc6 [label="tracks status", style=solid, color="#475569"];
+  citizen -> uc7 [label="receives updates", style=solid, color="#475569"];
+  citizen -> uc8 [label="DPDP right", style=solid, color="#475569"];
+  uc2 -> uc5 [label="<<include>>", style=dashed, color="#475569"];
+  uc4 -> uc2 [label="needs a screening", style=dashed, color="#475569"];
+  admin -> uc2 [label="monitors usage", style=solid, color="#475569"];
+  admin -> uc4 [label="approves / rejects", style=solid, color="#475569"];
+  admin -> uc6 [label="updates statuses", style=solid, color="#475569"];
+  admin -> uc7 [label="broadcasts announcements", style=solid, color="#475569"];
+
+}

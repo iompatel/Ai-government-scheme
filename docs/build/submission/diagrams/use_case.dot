@@ -1,0 +1,43 @@
+digraph G {
+      graph [rankdir=LR, splines=ortho, bgcolor="white", pad=0.35,
+             nodesep=0.42, ranksep=0.72, fontname="Helvetica"];
+      node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#0F172A"];
+      edge [fontname="Helvetica", fontsize=9, color="#475569", fontcolor="#475569", arrowsize=0.75];
+      
+  subgraph cluster_system {
+    label="YojanaMitra System"; style="rounded"; color="#94A3B8"; fontsize=14;
+    uc_browse [label="Browse verified schemes", shape=ellipse, style=filled, fillcolor="#EFF8F7"];
+    uc_screen [label="Screen eligibility
+(voice or text)", shape=ellipse, style=filled, fillcolor="#EFF8F7"];
+    uc_confirm [label="Confirm extracted facts", shape=ellipse, style=filled, fillcolor="#F8FAFC"];
+    uc_apply [label="Apply on official portal", shape=ellipse, style=filled, fillcolor="#EFF8F7"];
+    uc_track [label="Track application status", shape=ellipse, style=filled, fillcolor="#EFF8F7"];
+    uc_profile [label="Manage profile and privacy", shape=ellipse, style=filled, fillcolor="#F8FAFC"];
+    uc_users [label="Create, edit, deactivate
+and reactivate users", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+    uc_sessions [label="Inspect login / logout
+session history", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+    uc_userapps [label="Inspect user-wise applications
+and update status", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+    uc_schemes [label="Manage scheme catalogue
+and rule versions", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+    uc_notify [label="Send notifications", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+    uc_replay [label="Replay audited decisions", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+    uc_report [label="Download programme and
+user-wise PDF reports", shape=ellipse, style=filled, fillcolor="#FEF3C7"];
+  }
+  guest [label="Guest", shape=box, style="rounded,filled", fillcolor="white"];
+  citizen [label="Citizen", shape=box, style="rounded,filled", fillcolor="white"];
+  admin [label="Administrator", shape=box, style="rounded,filled", fillcolor="white"];
+  dept [label="Government
+Department Portal", shape=box, style="rounded,dashed,filled", fillcolor="#F3E8FF"];
+  guest -> uc_browse; guest -> uc_screen;
+  citizen -> uc_browse; citizen -> uc_screen; citizen -> uc_apply; citizen -> uc_track; citizen -> uc_profile;
+  admin -> uc_users; admin -> uc_sessions; admin -> uc_userapps; admin -> uc_schemes;
+  admin -> uc_notify; admin -> uc_replay; admin -> uc_report;
+  uc_screen -> uc_confirm [label="<<include>>", style=dashed, color="#0369A1"];
+  uc_apply -> dept [label="official hand-off", style=dashed, color="#7C3AED"];
+  uc_users -> uc_sessions [label="<<include>>", style=dashed, color="#0369A1"];
+  uc_users -> uc_userapps [label="<<include>>", style=dashed, color="#0369A1"];
+
+    }

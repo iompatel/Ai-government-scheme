@@ -1,0 +1,27 @@
+digraph G {
+      graph [rankdir=LR, splines=ortho, bgcolor="white", pad=0.35,
+             nodesep=0.42, ranksep=0.72, fontname="Helvetica"];
+      node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#0F172A"];
+      edge [fontname="Helvetica", fontsize=9, color="#475569", fontcolor="#475569", arrowsize=0.75];
+      
+  node [shape=box, style="rounded,filled", fillcolor="white"];
+  start [shape=circle, label="", width=0.18, style=filled, fillcolor="#0F172A"];
+  started [label="STARTED", fillcolor="#F8FAFC"];
+  docs [label="DOCUMENTS_READY", fillcolor="#DBEAFE"];
+  submitted [label="SUBMITTED", fillcolor="#FEF3C7"];
+  approved [label="APPROVED", fillcolor="#DCFCE7", color="#155A58"];
+  rejected [label="REJECTED", fillcolor="#FFE4E6", color="#BE123C"];
+  closed [label="CLOSED", fillcolor="#E2E8F0"];
+  end [shape=doublecircle, label="", width=0.20, style=filled, fillcolor="#0F172A"];
+  start -> started [label="citizen applies"];
+  started -> docs [label="form details completed"];
+  docs -> submitted [label="citizen marks portal submission"];
+  submitted -> approved [label="admin approves", color="#155A58"];
+  submitted -> rejected [label="admin rejects", color="#BE123C"];
+  approved -> closed [label="case archived"];
+  rejected -> closed [label="case archived"];
+  started -> closed [label="cancel / close"];
+  docs -> closed [label="cancel / close"];
+  closed -> end;
+
+    }

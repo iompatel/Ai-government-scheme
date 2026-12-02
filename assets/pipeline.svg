@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="YojanaMitra architecture pipeline: Voice or Text, Fact Extraction, Read-Back Gate, Rules Engine, Stamped Verdict">
+  <title>YojanaMitra Trust-Bounded Pipeline</title>
+
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#050b11"/>
+      <stop offset="0.6" stop-color="#091521"/>
+      <stop offset="1" stop-color="#050b11"/>
+    </linearGradient>
+    <linearGradient id="nodeStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="gateStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="pipeGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="240" rx="16" fill="url(#pbg)"/>
+  <rect x="0.6" y="0.6" width="1198.8" height="238.8" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- Animated connector dashes -->
+  <g stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="7 9">
+    <line x1="205" y1="114" x2="288" y2="114">
+      <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.1s" repeatCount="indefinite"/>
+    </line>
+    <line x1="445" y1="114" x2="528" y2="114">
+      <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.1s" repeatCount="indefinite"/>
+    </line>
+    <line x1="685" y1="114" x2="768" y2="114">
+      <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.1s" repeatCount="indefinite"/>
+    </line>
+    <line x1="925" y1="114" x2="1008" y2="114">
+      <animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.1s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Travelling signal pulses -->
+  <g filter="url(#pipeGlow)">
+    <circle cx="205" cy="114" r="3.6" fill="#5eead4">
+      <animate attributeName="cx" values="205;288" dur="1.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="1.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="445" cy="114" r="3.6" fill="#fcd34d">
+      <animate attributeName="cx" values="445;528" dur="1.7s" begin="0.42s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="1.7s" begin="0.42s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="685" cy="114" r="3.6" fill="#6ee7b7">
+      <animate attributeName="cx" values="685;768" dur="1.7s" begin="0.84s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="1.7s" begin="0.84s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="925" cy="114" r="3.6" fill="#7dd3fc">
+      <animate attributeName="cx" values="925;1008" dur="1.7s" begin="1.26s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="1.7s" begin="1.26s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <!-- Step 1 -->
+    <g>
+      <rect x="45" y="78" width="160" height="72" rx="15" fill="#0b1623" stroke="url(#nodeStroke)"/>
+      <text x="125" y="108" fill="#f1f5f9" font-size="14.5" font-weight="700">1. Voice / Text</text>
+      <text x="125" y="129" fill="#94a3b8" font-size="11">EN · हिन्दी · ગુજરાતી</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g>
+      <rect x="285" y="78" width="160" height="72" rx="15" fill="#0b1623" stroke="url(#nodeStroke)"/>
+      <text x="365" y="108" fill="#f1f5f9" font-size="14.5" font-weight="700">2. Fact Extractor</text>
+      <text x="365" y="129" fill="#94a3b8" font-size="11">Gemini / regex fallback</text>
+    </g>
+
+    <!-- Step 3: Trust Boundary -->
+    <g>
+      <text x="605" y="64" fill="#fbbf24" font-size="10" font-weight="700" letter-spacing="1.8">TRUST BOUNDARY</text>
+      <rect x="525" y="78" width="160" height="72" rx="15" fill="#0d1b26" stroke="url(#gateStroke)" stroke-width="1.6"/>
+      <rect x="525" y="78" width="160" height="72" rx="15" fill="#f59e0b" fill-opacity="0.06">
+        <animate attributeName="fill-opacity" values="0.02;0.14;0.02" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="605" y="108" fill="#fef3c7" font-size="14.5" font-weight="700">3. Read-Back Gate</text>
+      <text x="605" y="129" fill="#cbd5e1" font-size="11">Citizen confirms + clarify</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g>
+      <rect x="765" y="78" width="160" height="72" rx="15" fill="#0b1623" stroke="url(#nodeStroke)"/>
+      <text x="845" y="108" fill="#f1f5f9" font-size="14.5" font-weight="700">4. Rules Engine</text>
+      <text x="845" y="129" fill="#94a3b8" font-size="11">Decimal · 10 operators</text>
+    </g>
+
+    <!-- Step 5 -->
+    <g>
+      <rect x="1005" y="78" width="150" height="72" rx="15" fill="#0b1623" stroke="url(#nodeStroke)"/>
+      <text x="1080" y="108" fill="#f1f5f9" font-size="14.5" font-weight="700">5. Verdict + ULID</text>
+      <text x="1080" y="129" fill="#94a3b8" font-size="11">SHA-256 · Replayable</text>
+    </g>
+
+    <text x="600" y="206" fill="#64748b" font-size="11" letter-spacing="2.2">
+      NO UNCONFIRMED SPEECH OR AI OUTPUT CAN TRIGGER A RULE EVALUATION
+    </text>
+  </g>
+</svg>

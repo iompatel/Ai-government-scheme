@@ -1,0 +1,35 @@
+# Secrets & credentials — never commit
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Local SQLite databases, backups & logs
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+*.log
+
+# Python
+backend/venv/
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node & Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/npm-debug.log*
+*.tsbuildinfo
+
+# OS
+.DS_Store
+**/.DS_Store
+Thumbs.db

@@ -1,0 +1,67 @@
+digraph G {
+  graph [rankdir=TB, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  subgraph cluster_entry {
+    label="Stage 1 - Entry, language, consent"; fontsize=12; style="rounded"; color="#94A3B8";
+  open [label="Citizen opens\nYojanaMitra", shape=ellipse, style=filled, fillcolor="#E2E8F0"];
+  lang [label="Language\nchosen?", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  consent [label="Show DPDP consent notice\n(in the chosen language)", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  decline [label="Session ends.\nNothing stored.", shape=ellipse, style=filled, fillcolor="#FDE2E2", color="#B91C1C"];
+  consent_ok [label="Record consent +\nissue anonymous session", shape=box, style="rounded,filled", fillcolor="#DCEFDC"];
+  }
+  subgraph cluster_collect {
+    label="Stage 2 - Capture and confirm"; fontsize=12; style="rounded"; color="#94A3B8";
+  mode [label="Voice or\ntyped?", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  mic [label="Browser speech-to-text\n(gu-IN / hi-IN / en-IN)", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  type [label="Citizen types a\nfree-form description", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  extract [label="AI extraction\n8 closed fact keys only", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  amb [label="Ambiguous unit?\n(bigha pucca/kachcha)", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  clarify [label="Ask the citizen\nwhich variant applies", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  readback [label="Read-back gate:\nshow every confirmed fact", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  confirmed [label="All facts\nconfirmed?", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  }
+  subgraph cluster_decide {
+    label="Stage 3 - Deterministic decision"; fontsize=12; style="rounded"; color="#94A3B8";
+  engine [label="Rules engine evaluates\nexclusions, inclusions, verifications", shape=box, style="rounded,filled", fillcolor="#DCEFDC"];
+  verdict [label="Which\nverdict?", shape=diamond, style=filled, fillcolor="#FDE8D7", fontsize=10];
+  elig [label="ELIGIBLE", shape=box, style="rounded,filled", fillcolor="#DCEFDC"];
+  likely [label="LIKELY_ELIGIBLE\n(department must verify)", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  needinfo [label="NEED_INFORMATION\nask the citizen again", shape=box, style="rounded,filled", fillcolor="#FFF7E6"];
+  notelig [label="NOT_ELIGIBLE\nfailing rule cited", shape=box, style="rounded,filled", fillcolor="#FDE2E2"];
+  record [label="Store decision + facts\nissue 26-char reference", shape=box, style="rounded,filled", fillcolor="#DCEFDC"];
+  }
+  subgraph cluster_out {
+    label="Stage 4 - Outcome"; fontsize=12; style="rounded"; color="#94A3B8";
+  explain [label="Rule-by-rule explanation\nwith official portal link", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  end [label="Citizen applies on the\ndepartment portal / keeps reference", shape=ellipse, style=filled, fillcolor="#FDE2E2", color="#B91C1C"];
+  }
+  open -> lang [label="1. opens portal", style=solid, color="#475569"];
+  lang -> consent [label="2. language set", style=solid, color="#475569"];
+  lang -> decline [label="3. no - declines", style=solid, color="#B91C1C"];
+  lang -> consent_ok [label="4. yes - consent recorded", style=solid, color="#475569"];
+  consent_ok -> mode [label="5. session issued", style=solid, color="#475569"];
+  mode -> mic [label="6. voice", style=solid, color="#475569"];
+  mode -> type [label="7. text", style=solid, color="#475569"];
+  mic -> extract [label="8. transcript", style=solid, color="#475569"];
+  type -> extract [label="9. typed text", style=solid, color="#475569"];
+  extract -> amb [label="10. candidate facts", style=solid, color="#475569"];
+  amb -> clarify [label="11. no - ambiguous unit", style=dashed, color="#B45309"];
+  clarify -> amb [label="12. citizen re-answers", style=dashed, color="#B45309"];
+  amb -> readback [label="13. yes - variant known", style=solid, color="#475569"];
+  readback -> confirmed [label="14. facts displayed", style=solid, color="#475569"];
+  confirmed -> readback [label="15. no - one is wrong", style=dashed, color="#B45309"];
+  confirmed -> engine [label="16. yes - all confirmed", style=solid, color="#475569"];
+  engine -> verdict [label="17. outcome computed", style=solid, color="#475569"];
+  verdict -> elig [label="18. all rules pass", style=solid, color="#475569"];
+  verdict -> likely [label="19. self-declared only", style=solid, color="#475569"];
+  verdict -> needinfo [label="20. a fact is missing", style=solid, color="#475569"];
+  verdict -> notelig [label="21. an exclusion fired", style=solid, color="#475569"];
+  needinfo -> readback [label="22. re-ask, then re-evaluate", style=dashed, color="#B45309"];
+  elig -> record [label="23. record", style=solid, color="#475569"];
+  likely -> record [label="24. record", style=solid, color="#475569"];
+  notelig -> record [label="25. record", style=solid, color="#475569"];
+  record -> explain [label="26. reference issued", style=solid, color="#475569"];
+  explain -> end [label="27. hands off to the department", style=solid, color="#475569"];
+
+}

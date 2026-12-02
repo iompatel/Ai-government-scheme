@@ -1,0 +1,38 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  node [shape=record, style=filled];
+  subgraph cluster_core {
+    label="engine - deterministic core"; fontsize=12; style="rounded"; color="#94A3B8";
+    engine [label="{EligibilityEngine|+ evaluate(groups, facts)\l+ run_group(g)\l+ facts_hash(facts)\l+ rule_set_hash(groups)\l}", fillcolor="#E8F0FE"];
+    registry [label="{OperatorRegistry|+ apply(op_code, operand, value)\l+ assert_kind(op, kind)\l}", fillcolor="#E8F0FE"];
+    resolver [label="{LandUnitResolver|+ resolve_area(fact, state)\l+ is_ambiguous(unit, state)\l}", fillcolor="#E8F0FE"];
+  }
+  subgraph cluster_domain {
+    label="domain"; fontsize=12; style="rounded"; color="#94A3B8";
+    fact [label="{Fact|+ fact_key\l+ value\l+ unit_code\l+ confirmed\l}", fillcolor="#FFFFFF"];
+    group [label="{RuleGroup|+ kind: inclusion/exclusion/verification\l+ combinator: any_of / all_of\l+ rules[]\l}", fillcolor="#FFFFFF"];
+    rule [label="{Rule|+ fact_key\l+ op_code\l+ operand\l+ is_required\l+ explain_en\l}", fillcolor="#FFFFFF"];
+    outcome [label="{Outcome|+ fact_key\l+ op_code\l+ result: pass/fail/unknown\l+ reason\l}", fillcolor="#FFFFFF"];
+  }
+  subgraph cluster_service {
+    label="service"; fontsize=12; style="rounded"; color="#94A3B8";
+    extractor [label="{FactExtractor|+ extract(utterance, lang)\l- gemini OR regex fallback\l}", fillcolor="#FFF7E6"];
+    gate [label="{ReadBackGate|+ present(facts)\l+ confirm(fact_key, value)\l+ all_confirmed()\l}", fillcolor="#FFF7E6"];
+    apps [label="{ApplicationService|+ apply(scheme_code)\l+ save_answer(field, raw, lang)\l+ form_state()\l}", fillcolor="#FFF7E6"];
+    notif [label="{NotificationService|+ broadcast(title, body)\l+ status_change(application, status)\l}", fillcolor="#FFF7E6"];
+  }
+  group -> rule [label="groups its rules", style=solid, color="#475569", arrowhead=diamond, arrowtail=none, dir=both];
+  engine -> group [label="evaluates", style=solid, color="#475569"];
+  engine -> fact [label="reads confirmed facts", style=solid, color="#475569"];
+  engine -> outcome [label="produces", style=solid, color="#475569"];
+  engine -> registry [label="delegates every comparison", style=solid, color="#475569"];
+  engine -> resolver [label="converts areas", style=solid, color="#475569"];
+  gate -> fact [label="confirms or corrects", style=solid, color="#475569"];
+  gate -> engine [label="hands over only confirmed facts", style=solid, color="#475569"];
+  extractor -> fact [label="builds unconfirmed facts", style=dashed, color="#475569"];
+  apps -> engine [label="sends confirmed facts", style=dashed, color="#475569"];
+  notif -> apps [label="observes status changes", style=dashed, color="#475569"];
+
+}

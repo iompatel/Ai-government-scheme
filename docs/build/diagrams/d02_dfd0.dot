@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  p0 [label="0\nYojanaMitra\nScheme Eligibility Assistant", shape=ellipse, style=filled, fillcolor="#E8F0FE"];
+  citizen [label="Citizen", shape=none, margin=0, fontsize=11];
+  admin [label="Administrator", shape=none, margin=0, fontsize=11];
+  llm [label="Language model provider\n(Gemini, optional)", shape=box, style="filled,dashed", fillcolor="#F3E8FF"];
+  dpo [label="Department /\nGrievance desk", shape=none, margin=0, fontsize=11];
+  citizen -> p0 [label="1. language choice, consent", style=solid, color="#475569"];
+  p0 -> citizen [label="2. consent notice (3 languages)", style=solid, color="#475569"];
+  citizen -> p0 [label="3. stated facts (voice or text)", style=solid, color="#475569"];
+  p0 -> citizen [label="4. clarification + read-back", style=solid, color="#475569"];
+  citizen -> p0 [label="5. confirmed variant + facts", style=solid, color="#475569"];
+  p0 -> citizen [label="6. verdict + reference + rule trace", style=solid, color="#475569"];
+  citizen -> p0 [label="7. application details", style=solid, color="#475569"];
+  p0 -> citizen [label="8. status notifications (approve / reject)", style=solid, color="#475569"];
+  admin -> p0 [label="9. scheme definitions + criteria", style=solid, color="#475569"];
+  admin -> p0 [label="10. scheme announcements", style=solid, color="#475569"];
+  admin -> p0 [label="11. approval / rejection with reason", style=solid, color="#475569"];
+  p0 -> admin [label="12. application queue + applicant details", style=solid, color="#475569"];
+  llm -> p0 [label="13. typed facts only, never a verdict", style=dashed, color="#475569"];
+  p0 -> llm [label="14. prompt: text + allowed fact keys", style=dashed, color="#475569"];
+  p0 -> citizen [label="15. AI chat answers with matching schemes", style=solid, color="#475569"];
+  p0 -> dpo [label="16. PDF reports: schemes + applications", style=solid, color="#475569"];
+
+}

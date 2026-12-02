@@ -1,0 +1,28 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  node [shape=box, style=filled, fillcolor="#E8F0FE", fontsize=10];
+  p0 [label="citizen: Citizen"];
+  p1 [label="portal: Next.js browser"];
+  p2 [label="api: FastAPI"];
+  p3 [label="llm: Gemini extraction"];
+  p4 [label="engine: Rules engine"];
+  p5 [label="db: SQLite"];
+  p0 -> p1 [label="1. 1. states situation (voice or text)", fontsize=9, style="solid"];
+  p1 -> p2 [label="2. 2. POST /api/v1/chat/extract {utterance, lang}", fontsize=9, style="solid"];
+  p2 -> p5 [label="3. 3. INSERT consent_record; ensure anon_session", fontsize=9, style="solid"];
+  p5 -> p2 [label="4. 4. session id, consent ok", fontsize=9, style="dashed"];
+  p2 -> p3 [label="5. 5. extract(text, 8 closed fact keys)", fontsize=9, style="solid"];
+  p3 -> p2 [label="6. 6. typed facts only, never a verdict", fontsize=9, style="dashed"];
+  p2 -> p0 [label="7. 7. 200 extracted_facts + ambiguity questions", fontsize=9, style="dashed"];
+  p0 -> p1 [label="8. 8. citizen confirms / corrects each fact", fontsize=9, style="solid"];
+  p1 -> p2 [label="9. 9. POST /api/v1/screening/decide {confirmed_facts}", fontsize=9, style="solid"];
+  p2 -> p4 [label="10. 10. evaluate(rule_groups, facts)", fontsize=9, style="solid"];
+  p4 -> p4 [label="11. 11. exclusions, inclusions, verifications", fontsize=9, style="solid"];
+  p4 -> p2 [label="12. 12. verdict + reference + rule trace", fontsize=9, style="dashed"];
+  p2 -> p5 [label="13. 13. INSERT decision + decision_facts", fontsize=9, style="solid"];
+  p2 -> p0 [label="14. 14. verdict, reference, rule-by-rule explanation", fontsize=9, style="dashed"];
+  { rank=same; p0; p1; p2; p3; p4; p5; }
+
+}

@@ -1,0 +1,36 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  node [shape=component, style=filled, fillcolor="#E8F0FE", fontsize=10];
+  subgraph cluster_client {
+    label="Browser (Next.js)"; fontsize=12; style="rounded"; color="#94A3B8";
+    citizen [label="Citizen portal\n(home, schemes, profile)"];
+    adminui [label="Admin console\n(schemes, applications, notifications, audit)"];
+    speech [label="Web Speech API\n(microphone capture)"];
+  }
+  subgraph cluster_api {
+    label="FastAPI service"; fontsize=12; style="rounded"; color="#94A3B8";
+    api [label="REST API /api/v1\n(auth, screening, applications,\nnotifications, reports)"];
+    extract [label="Extraction adapter\n(Gemini + regex fallback)"];
+    ratelimit [label="Rate limiter\n(per route class)"];
+    pdf [label="PDF report builder\n(ReportLab)"];
+  }
+  subgraph cluster_data {
+    label="Data"; fontsize=12; style="rounded"; color="#94A3B8";
+    db [label="SQLite (demo) / PostgreSQL-ready\n21 tables", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  }
+  subgraph cluster_ext {
+    label="External"; fontsize=12; style="rounded"; color="#94A3B8";
+    gemini [label="Gemini API\n(facts + assistant replies)", shape=component, style="filled,dashed", fillcolor="#F3E8FF"];
+  }
+  citizen -> api [label="REST /api/v1", style=solid, color="#475569"];
+  adminui -> api [label="REST /api/v1 (Bearer token)", style=solid, color="#475569"];
+  citizen -> speech [label="uses", style=dashed, color="#475569"];
+  api -> db [label="SQL", style=solid, color="#475569"];
+  api -> extract [label="uses", style=dashed, color="#475569"];
+  extract -> gemini [label="prompt over HTTPS", style=dashed, color="#475569"];
+  api -> pdf [label="uses", style=dashed, color="#475569"];
+  api -> ratelimit [label="guards every route", style=dashed, color="#475569"];
+
+}

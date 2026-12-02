@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=LR, splines=true, fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.7];
+  node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#111827"];
+  edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#475569"];
+  node [shape=box3d, style=filled, fillcolor="#E8F0FE", fontsize=10];
+  subgraph cluster_citizen {
+    label="Citizen device (browser)"; fontsize=12; style="rounded"; color="#94A3B8";
+    device [label="Next.js app\nlocalhost:3000"];
+  }
+  subgraph cluster_laptop {
+    label="Demonstration host (single laptop)"; fontsize=12; style="rounded"; color="#94A3B8";
+    node [shape=box3d];
+    next [label="Next.js dev server\nport 3000"];
+    fastapi [label="FastAPI + uvicorn\nport 8000"];
+    sqlite [label="SQLite file\nyojanamitra.db", shape=cylinder, style=filled, fillcolor="#DCEFDC"];
+  }
+  subgraph cluster_cloud {
+    label="External services"; fontsize=12; style="rounded"; color="#94A3B8";
+    gemini [label="Gemini API over HTTPS\n(facts + assistant)", shape=box3d, style="filled,dashed", fillcolor="#F3E8FF"];
+  }
+  device -> next [label="1. HTTP (UI + REST calls)", style=solid, color="#475569"];
+  next -> fastapi [label="2. HTTP JSON (/api/v1)", style=solid, color="#475569"];
+  fastapi -> sqlite [label="3. SQL (21 tables)", style=solid, color="#475569"];
+  fastapi -> gemini [label="4. HTTPS (facts + assistant, optional)", style=dashed, color="#475569"];
+
+}

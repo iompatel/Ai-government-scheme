@@ -1,0 +1,34 @@
+digraph G {
+      graph [rankdir=TB, splines=ortho, bgcolor="white", pad=0.35,
+             nodesep=0.42, ranksep=0.72, fontname="Helvetica"];
+      node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#0F172A"];
+      edge [fontname="Helvetica", fontsize=9, color="#475569", fontcolor="#475569", arrowsize=0.75];
+      
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC"];
+  citizen [label="Citizen"];
+  web [label="Next.js Client"];
+  api [label="FastAPI API"];
+  extract [label="Fact Extractor"];
+  engine [label="Rules Engine"];
+  db [label="SQLite", shape=cylinder, fillcolor="#DCFCE7"];
+  admin [label="Administrator"];
+  citizen -> web [label="1. Speak or type situation"];
+  web -> api [label="2. POST /chat/extract"];
+  api -> db [label="3. Validate session budget + consent"];
+  api -> extract [label="4. Extract closed fact schema"];
+  extract -> api [label="5. Canonical facts only", style=dashed];
+  api -> web [label="6. Read-back facts", style=dashed];
+  citizen -> web [label="7. Confirm / correct"];
+  web -> api [label="8. POST /screening/decide"];
+  api -> engine [label="9. Evaluate published rules"];
+  engine -> api [label="10. Verdict + outcomes", style=dashed];
+  api -> db [label="11. Store decision + facts + reference"];
+  api -> web [label="12. Verdict cards + explanation", style=dashed];
+  citizen -> web [label="13. Apply on official portal"];
+  web -> api [label="14. Record application"];
+  admin -> api [label="15. Update application status"];
+  api -> db [label="16. Append event, audit and notification"];
+  api -> citizen [label="17. Notification", style=dashed];
+  {rank=same; citizen; web; api; extract; engine; db; admin;}
+
+    }

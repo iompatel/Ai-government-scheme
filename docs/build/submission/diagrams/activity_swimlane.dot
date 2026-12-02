@@ -1,0 +1,42 @@
+digraph G {
+      graph [rankdir=TB, splines=ortho, bgcolor="white", pad=0.35,
+             nodesep=0.42, ranksep=0.72, fontname="Helvetica"];
+      node [fontname="Helvetica", fontsize=11, color="#475569", fontcolor="#0F172A"];
+      edge [fontname="Helvetica", fontsize=9, color="#475569", fontcolor="#475569", arrowsize=0.75];
+      
+  graph [rankdir=TB, splines=polyline];
+  start [shape=circle, label="", width=0.18, style=filled, fillcolor="#0F172A"];
+  finish [shape=doublecircle, label="", width=0.20, style=filled, fillcolor="#0F172A"];
+  subgraph cluster_citizen { label="Citizen"; style="rounded,filled"; color="#CBD5E1"; fillcolor="#F8FAFC";
+    describe [label="Describe situation", shape=box, style="rounded,filled", fillcolor="white"];
+    confirm [label="Confirm or correct facts", shape=box, style="rounded,filled", fillcolor="white"];
+    apply [label="Apply on official portal", shape=box, style="rounded,filled", fillcolor="white"];
+  }
+  subgraph cluster_ui { label="Next.js Client"; style="rounded,filled"; color="#CBD5E1"; fillcolor="#F0FDFA";
+    capture [label="Capture voice / text", shape=box, style="rounded,filled", fillcolor="white"];
+    readback [label="Display read-back gate", shape=box, style="rounded,filled", fillcolor="white"];
+    result [label="Show verdict and rule trace", shape=box, style="rounded,filled", fillcolor="white"];
+  }
+  subgraph cluster_api { label="FastAPI Service"; style="rounded,filled"; color="#CBD5E1"; fillcolor="#EFF6FF";
+    consent [label="Create session and record consent", shape=box, style="rounded,filled", fillcolor="white"];
+    extract [label="Extract canonical facts", shape=box, style="rounded,filled", fillcolor="white"];
+    decide [label="Validate confirmed facts", shape=box, style="rounded,filled", fillcolor="white"];
+    persist [label="Persist decision and reference", shape=cylinder, style=filled, fillcolor="#DCFCE7"];
+  }
+  subgraph cluster_core { label="AI + Deterministic Core"; style="rounded,filled"; color="#CBD5E1"; fillcolor="#FFFBEB";
+    ai [label="Gemini or offline extractor
+(facts only)", shape=box, style="rounded,filled", fillcolor="white"];
+    engine [label="Rules engine evaluates
+published rule version", shape=box, style="rounded,filled", fillcolor="white"];
+    verdict [label="Verdict?", shape=diamond, style=filled, fillcolor="#FEF3C7"];
+  }
+  subgraph cluster_admin { label="Administrator"; style="rounded,filled"; color="#CBD5E1"; fillcolor="#FFF1F2";
+    review [label="Review user application", shape=box, style="rounded,filled", fillcolor="white"];
+    status [label="Update status and notify", shape=box, style="rounded,filled", fillcolor="white"];
+  }
+  start -> describe -> capture -> consent -> extract -> ai -> readback -> confirm -> decide -> engine -> verdict;
+  verdict -> readback [label="Need information", color="#B45309"];
+  verdict -> persist [label="Eligible / likely / not eligible", color="#155A58"];
+  persist -> result -> apply -> review -> status -> finish;
+
+    }
